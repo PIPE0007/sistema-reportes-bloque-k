@@ -4,7 +4,7 @@ Solución web interactiva y completa desarrollada para resolver el problema de d
 
 ---
 
-## 🚀 Cómo Ejecutar la Aplicación
+##  Cómo Ejecutar la Aplicación
 
 No requiere instalaciones complejas ni servidores externos:
 1. Haz doble clic en el archivo **`index.html`** para abrirlo en cualquier navegador (Google Chrome, Edge, Firefox, Brave).
@@ -12,15 +12,15 @@ No requiere instalaciones complejas ni servidores externos:
 
 ---
 
-## 👥 Funcionalidades por Rol
+##  Funcionalidades por Rol
 
 La plataforma cuenta con un conmutador de roles en la barra superior para alternar instantáneamente entre los 3 actores clave del sistema:
 
-### 1. 🎓 Vista Estudiante (Reporte & Trazabilidad Rápida)
+### 1.  Vista Estudiante (Reporte & Trazabilidad Rápida)
 * **Mapa Interactivo de la Sala Libre:** Representación visual de los 24 puestos de cómputo y el proyector.
-  * 🟢 **Verde:** Equipo operativo. Al hacer clic se pre-selecciona en el formulario de reporte.
-  * 🟡 **Amarillo:** Equipo en mantenimiento/diagnóstico. Al hacer clic muestra la orden activa.
-  * 🔴 **Rojo:** Equipo con falla crítica pendiente.
+  *  **Verde:** Equipo operativo. Al hacer clic se pre-selecciona en el formulario de reporte.
+  *  **Amarillo:** Equipo en mantenimiento/diagnóstico. Al hacer clic muestra la orden activa.
+  *  **Rojo:** Equipo con falla crítica pendiente.
 * **Formulario de Notificación Técnica:**
   * Selección de ubicación (Sala Libre, Labs K-101/K-102, áreas comunes).
   * Tipo de falla estructurada (Hardware, Periféricos, Software, Conectividad, Infraestructura).
@@ -41,7 +41,7 @@ La plataforma cuenta con un conmutador de roles en la barra superior para altern
   * Cambiar de estado con un clic.
   * Registrar notas técnicas de la reparación (ej. *"Se sustituyó el cable HDMI"*), actualizando de inmediato el mapa de la sala.
 
-### 3. 📊 Vista Coordinador del Bloque K (Dashboard & Analítica)
+### 3.  Vista Coordinador del Bloque K (Dashboard & Analítica)
 * **Indicadores Clave de Rendimiento (KPIs):**
   * Tasa de disponibilidad operativa de la sala (%).
   * Tiempo medio de atención y reparación (MTTR).
@@ -58,6 +58,6 @@ La plataforma cuenta con un conmutador de roles en la barra superior para altern
 
 ---
 
-## 💾 Persistencia de Datos
+##  Persistencia de Datos
 * Toda la información se guarda automáticamente en `localStorage` del navegador, por lo que puedes recargar la página, cerrar y abrir el navegador sin perder los reportes creados.
 * Incluye un botón **"Demo Data"** en la barra superior para reiniciar los datos de prueba cuando sea necesario.
