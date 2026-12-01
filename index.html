@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Reportes y Seguimiento de Daños | Bloque K</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- NAVBAR SUPERIOR -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4 py-3">
+      
+      <!-- LOGO / IDENTIFICACIÓN -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-bold text-xl">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">Sistema de Reportes Bloque K</h1>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hidden sm:inline-block">Sala Libre</span>
+          </div>
+          <p class="text-xs text-slate-400">Sede Fraternidad &bull; Mantenimiento & Infraestructura</p>
+        </div>
+      </div>
+
+      <!-- SELECTOR DE VISTAS / ROLES -->
+      <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/60 shadow-inner">
+        <button id="nav-student" onclick="switchView('student')" class="nav-btn active flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          <span class="hidden md:inline">Estudiante</span>
+          <span class="md:hidden">Reportar</span>
+        </button>
+        <button id="nav-tech" onclick="switchView('tech')" class="nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden md:inline">Mantenimiento</span>
+          <span class="md:hidden">Técnico</span>
+          <span id="badge-tech-count" class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold flex items-center justify-center border border-amber-500/30">3</span>
+        </button>
+        <button id="nav-coord" onclick="switchView('coord')" class="nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span class="hidden md:inline">Coordinador</span>
+          <span class="md:hidden">Dashboard</span>
+        </button>
+      </div>
+
+      <!-- BOTÓN REINICIAR DATOS -->
+      <button onclick="resetDataPrompt()" title="Restablecer datos de prueba" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span>Demo Data</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- BANNER RÁPIDO DE ESTADO DE LA SALA -->
+  <div class="bg-gradient-to-r from-slate-900 via-blue-950/40 to-slate-900 border-b border-slate-800/80 py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <strong class="text-slate-200">Sala Libre Bloque K:</strong>
+          <span id="quick-status-text" class="text-slate-400">21 de 24 equipos operativos</span>
+        </span>
+        <span class="text-slate-600 hidden md:inline">|</span>
+        <span class="text-slate-400 hidden md:inline">Objetivo ODS 9: Gestión eficiente de infraestructura técnica</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-400">
+        <span>Tiempo prom. reparación: <strong class="text-amber-400">2.1 hrs</strong></span>
+        <span class="text-slate-600">•</span>
+        <span id="live-clock" class="text-slate-400 font-mono">--:--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- 1. VISTA ESTUDIANTE: REPORTAR & CONSULTAR -->
+    <!-- ========================================== -->
+    <section id="view-student" class="view-content active space-y-8">
+      
+      <!-- HERO WELCOME -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900/60 via-indigo-900/40 to-slate-800 border border-blue-500/20 p-6 sm:p-8">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Reporte Rápido y Trazable
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            ¿Encontraste un equipo o espacio con fallas en el Bloque K?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Reporta el problema en menos de un minuto. Tu reporte se sincroniza de inmediato con el personal de mantenimiento, genera un <strong class="text-white">código de ticket</strong> para seguimiento y evita reportes duplicados.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#section-report-form" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-600/30 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Crear Nuevo Reporte
+            </a>
+            <a href="#section-check-ticket" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              Consultar Mi Ticket
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPA INTERACTIVO DE LA SALA LIBRE -->
+      <div class="rounded-2xl bg-slate-800/60 border border-slate-700/60 p-5 sm:p-6 backdrop-blur">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 border-b border-slate-700/60 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-bold text-white">Mapa de Equipos &bull; Sala Libre Bloque K</h3>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-700 text-slate-300">Planta 1</span>
+            </div>
+            <p class="text-xs text-slate-400">Haz clic en cualquier computador para ver su estado o reportarlo directamente.</p>
+          </div>
+          <!-- Convenciones -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Operativo</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> En Reparación</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Fuera de Servicio</span>
+          </div>
+        </div>
+
+        <!-- ESTRUCTURA DE LA SALA (GRID VISUAL) -->
+        <div class="space-y-6">
+          <!-- ZONA DOCENTE / PROYECTOR -->
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+              <span>Zona Proyector / Pizarra Interactiva</span>
+            </div>
+            <button onclick="quickSelectEquip('PROY-01', 'Proyector Epson Bloque K')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              Reportar Proyector
+            </button>
+          </div>
+
+          <!-- CUADRÍCULA DE PUESTOS DE CÓMPUTO -->
+          <div id="room-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+            <!-- Generado dinámicamente por app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN EN DOS COLUMNAS: FORMULARIO DE REPORTE Y CONSULTA DE TICKET -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- FORMULARIO DE REPORTE (7 COLS) -->
+        <div id="section-report-form" class="lg:col-span-7 rounded-2xl bg-slate-800/60 border border-slate-700/60 p-6 backdrop-blur">
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-700/60">
+            <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">Formulario de Notificación de Daño</h3>
+              <p class="text-xs text-slate-400">Diligencia la información para emitir la orden de trabajo técnico.</p>
+            </div>
+          </div>
+
+          <form id="report-form" onsubmit="handleNewReport(event)" class="space-y-4">
+            
+            <!-- SELECCIÓN DE ESPACIO / EQUIPO -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Espacio / Ubicación *</label>
+                <select id="rep-location" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="Sala Libre - Bloque K">Sala Libre - Bloque K</option>
+                  <option value="Laboratorio K-101">Laboratorio K-101</option>
+                  <option value="Laboratorio K-102">Laboratorio K-102</option>
+                  <option value="Laboratorio K-201">Laboratorio K-201</option>
+                  <option value="Pasillos / Área Común">Pasillos / Área Común</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Equipo o Elemento Afectado *</label>
+                <div class="relative">
+                  <input type="text" id="rep-equipment" required placeholder="Ej: PC-07, Proyector, Mesa 3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-medium">
+                  <span class="absolute right-3 top-2.5 text-xs text-slate-500 pointer-events-none">ID / Código</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TIPO DE FALLA & PRIORIDAD -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Categoría del Daño *</label>
+                <select id="rep-category" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="Hardware / Pantalla">🖥️ Hardware / Pantalla no enciende</option>
+                  <option value="Periféricos (Mouse / Teclado)">⌨️ Periféricos (Mouse / Teclado dañado)</option>
+                  <option value="Software / Lentitud Extrema">⚙️ Software / Congelado / Lentitud</option>
+                  <option value="Conectividad / Red">🌐 Red / Sin conexión a internet</option>
+                  <option value="Infraestructura / Tomas / Clima">🔌 Eléctrico / Tomas / Climatización</option>
+                  <option value="Mobiliario Físico">🪑 Silla / Mesa en mal estado</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Severidad Percibida *</label>
+                <select id="rep-priority" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="Media">🟡 Media - Falla parcial de componentes</option>
+                  <option value="Alta">🔴 Alta - Equipo totalmente inoperable</option>
+                  <option value="Baja">🟢 Baja - Detalle estético o menor</option>
+                  <option value="Crítica">🚨 Crítica - Afecta a varios usuarios / sala</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- DESCRIPCIÓN DETALLADA -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Descripción de lo ocurrido *</label>
+              <textarea id="rep-description" rows="3" required placeholder="Describe qué sucede al intentar usar el equipo (ej: 'El monitor parpadea en negro y el teclado no responde al presionar teclas')..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+            </div>
+
+            <!-- DATOS DEL REPORTANTE (ESTUDIANTE) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre o Carné (Opcional)</label>
+                <input type="text" id="rep-student-name" placeholder="Ej: Luis Alean / CC. 1000..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Correo para Notificación (Opcional)</label>
+                <input type="email" id="rep-student-email" placeholder="estudiante@itm.edu.co" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+            </div>
+
+            <!-- ADVERTENCIA DE NO DUPLICADOS -->
+            <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-800/40 text-xs text-blue-300 flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-blue-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>El sistema valida automáticamente si el equipo ya tiene un ticket en proceso para evitar duplicaciones innecesarias.</span>
+            </div>
+
+            <!-- BOTÓN ENVIAR -->
+            <div class="pt-2">
+              <button type="submit" id="btn-submit-report" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                <span>Generar Ticket de Reporte</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- CONSULTA DIRECTA DE TICKET (5 COLS) -->
+        <div id="section-check-ticket" class="lg:col-span-5 space-y-6">
+          
+          <!-- TARJETA BUSCADOR -->
+          <div class="rounded-2xl bg-slate-800/60 border border-slate-700/60 p-6 backdrop-blur">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-700/60">
+              <div class="w-9 h-9 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-white">Rastreador de Ticket</h3>
+                <p class="text-xs text-slate-400">Consulta el estado actual de tu solicitud.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-xs font-semibold text-slate-300">Número de Ticket ID o Equipo</label>
+              <div class="flex gap-2">
+                <input type="text" id="search-ticket-input" placeholder="Ej: BLK-2026-001 o PC-04" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="searchTicket()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-1">
+                  Buscar
+                </button>
+              </div>
+              <p class="text-xs text-slate-500">💡 Prueba con: <button onclick="quickSearch('BLK-2026-001')" class="text-blue-400 underline font-mono">BLK-2026-001</button> o <button onclick="quickSearch('BLK-2026-002')" class="text-blue-400 underline font-mono">BLK-2026-002</button></p>
+            </div>
+
+            <!-- RESULTADO DEL TICKET (DINÁMICO) -->
+            <div id="ticket-search-result" class="mt-5 pt-4 border-t border-slate-700/60 hidden">
+              <!-- Renderizado por app.js -->
+            </div>
+          </div>
+
+          <!-- TARJETA CÓMO FUNCIONA -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-800/40 to-slate-900/60 border border-slate-700/50 p-5 space-y-3 text-xs text-slate-300">
+            <h4 class="font-bold text-slate-200 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Ciclo de Vida del Reporte
+            </h4>
+            <div class="grid grid-cols-3 gap-2 text-center pt-2">
+              <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                <div class="text-amber-400 font-bold mb-1">1. Registro</div>
+                <p class="text-[11px] text-slate-400">Se crea el ticket y se alerta al técnico</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                <div class="text-blue-400 font-bold mb-1">2. Atención</div>
+                <p class="text-[11px] text-slate-400">Revisión en el puesto y diagnóstico</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                <div class="text-emerald-400 font-bold mb-1">3. Solución</div>
+                <p class="text-[11px] text-slate-400">Reparado y puesto en servicio</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. VISTA PERSONAL TÉCNICO (MANTENIMIENTO) -->
+    <!-- ========================================== -->
+    <section id="view-tech" class="view-content space-y-6">
+      
+      <!-- HEADER PANEL TÉCNICO -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-800/70 border border-slate-700/60">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl font-bold text-white">Tablero de Órdenes de Mantenimiento</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-semibold">Técnico de Turno: Ing. Soporte Bloque K</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Gestiona el estado en tiempo real de cada incidencia reportada en la sala.</p>
+        </div>
+        
+        <!-- FILTROS RÁPIDOS -->
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-slate-400">Filtrar:</label>
+          <select id="tech-filter-status" onchange="renderTechBoard()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            <option value="ALL">Todos los Estados</option>
+            <option value="PENDING">Pendientes</option>
+            <option value="IN_PROGRESS">En Proceso</option>
+            <option value="RESOLVED">Resueltos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KANBAN BOARD DE 3 COLUMNAS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- COLUMNA 1: PENDIENTES -->
+        <div class="flex flex-col rounded-2xl bg-slate-800/40 border border-rose-500/20 p-4 min-h-[480px]">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <h3 class="font-bold text-sm text-slate-100">Por Atender / Pendientes</h3>
+            </div>
+            <span id="col-pending-count" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold text-xs">0</span>
+          </div>
+          <div id="col-pending-tickets" class="space-y-3 flex-1 overflow-y-auto pr-1">
+            <!-- Tickets pendientes -->
+          </div>
+        </div>
+
+        <!-- COLUMNA 2: EN PROCESO -->
+        <div class="flex flex-col rounded-2xl bg-slate-800/40 border border-amber-500/20 p-4 min-h-[480px]">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <h3 class="font-bold text-sm text-slate-100">En Diagnóstico / Reparación</h3>
+            </div>
+            <span id="col-progress-count" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs">0</span>
+          </div>
+          <div id="col-progress-tickets" class="space-y-3 flex-1 overflow-y-auto pr-1">
+            <!-- Tickets en proceso -->
+          </div>
+        </div>
+
+        <!-- COLUMNA 3: RESUELTOS -->
+        <div class="flex flex-col rounded-2xl bg-slate-800/40 border border-emerald-500/20 p-4 min-h-[480px]">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <h3 class="font-bold text-sm text-slate-100">Solucionados / Verificados</h3>
+            </div>
+            <span id="col-resolved-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs">0</span>
+          </div>
+          <div id="col-resolved-tickets" class="space-y-3 flex-1 overflow-y-auto pr-1">
+            <!-- Tickets resueltos -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. VISTA COORDINADOR (DASHBOARD & MÉTRICAS) -->
+    <!-- ========================================== -->
+    <section id="view-coord" class="view-content space-y-6">
+      
+      <!-- HEADER DASHBOARD -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-800/70 border border-slate-700/60">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl font-bold text-white">Dashboard de Gestión &bull; Coordinación Bloque K</h2>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">ODS 9 Métricas</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Análisis cuantitativo de fallas, tiempos de respuesta y estado de la infraestructura.</p>
+        </div>
+        
+        <!-- ACCIONES DE EXPORTACIÓN -->
+        <div class="flex items-center gap-2">
+          <button onclick="exportToCSV()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Exportar CSV
+          </button>
+          <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Imprimir Informe
+          </button>
+        </div>
+      </div>
+
+      <!-- TARJETAS DE KPIS PRINCIPALES -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+            <span>Disponibilidad Sala</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <div id="kpi-availability" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">87.5%</div>
+          <p class="text-[11px] text-slate-400 mt-1">21 de 24 equipos listos para clase</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+            <span>Tiempo Medio Atención</span>
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          </div>
+          <div id="kpi-mttr" class="text-2xl sm:text-3xl font-extrabold text-amber-400">1.8 hrs</div>
+          <p class="text-[11px] text-slate-400 mt-1">&darr; 42% respecto al mes anterior</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+            <span>Total Reportes</span>
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          </div>
+          <div id="kpi-total-tickets" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <p class="text-[11px] text-slate-400 mt-1">Acumulados en este período</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
+            <span>Tasa de Resolución</span>
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          </div>
+          <div id="kpi-resolution-rate" class="text-2xl sm:text-3xl font-extrabold text-indigo-400">0%</div>
+          <p class="text-[11px] text-slate-400 mt-1">Incidencias cerradas con éxito</p>
+        </div>
+
+      </div>
+
+      <!-- GRÁFICOS ANALÍTICOS (CHART.JS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- GRÁFICO 1: CAUSAS DE FALLA (ISHIKAWA / CATEGORÍAS) -->
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-sm text-white">Distribución de Fallas por Tipo</h3>
+              <p class="text-xs text-slate-400">Causas raíz de paradas técnicas</p>
+            </div>
+            <span class="text-xs text-slate-500 font-mono">Categorías</span>
+          </div>
+          <div class="h-64 relative flex items-center justify-center">
+            <canvas id="chart-categories"></canvas>
+          </div>
+        </div>
+
+        <!-- GRÁFICO 2: ESTADO GENERAL DE LA INFRAESTRUCTURA -->
+        <div class="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/60">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-sm text-white">Estado Actual de Equipos</h3>
+              <p class="text-xs text-slate-400">Sala Libre y Laboratorios Bloque K</p>
+            </div>
+            <span class="text-xs text-slate-500 font-mono">Infraestructura</span>
+          </div>
+          <div class="h-64 relative flex items-center justify-center">
+            <canvas id="chart-status"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HISTORIAL Y AUDITORÍA GENERAL -->
+      <div class="rounded-2xl bg-slate-800/50 border border-slate-700/60 overflow-hidden">
+        <div class="p-5 border-b border-slate-700/60 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm text-white">Historial de Todas las Incidencias</h3>
+            <p class="text-xs text-slate-400">Registro cronológico completo para auditoría y toma de decisiones.</p>
+          </div>
+          <span id="history-total-badge" class="px-2.5 py-1 rounded-full bg-slate-700 text-slate-300 text-xs font-mono font-bold">0 Registros</span>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/60 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">Ticket</th>
+                <th class="py-3 px-4">Equipo / Puesto</th>
+                <th class="py-3 px-4">Categoría</th>
+                <th class="py-3 px-4">Severidad</th>
+                <th class="py-3 px-4">Reportado Por</th>
+                <th class="py-3 px-4">Fecha</th>
+                <th class="py-3 px-4">Estado</th>
+                <th class="py-3 px-4 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-slate-800 text-slate-300">
+              <!-- Renderizado por app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ATENCIÓN RÁPIDA DE TÉCNICO -->
+  <!-- ========================================== -->
+  <div id="modal-tech-action" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
+      
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <div>
+          <span id="modal-ticket-id" class="text-xs font-mono text-blue-400 font-bold">BLK-2026-XXXX</span>
+          <h3 id="modal-equipment-name" class="font-bold text-lg text-white">Equipo: PC-04</h3>
+        </div>
+        <button onclick="closeTechModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-slate-400 font-medium">Problema Reportado:</label>
+          <p id="modal-desc" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 mt-1 leading-relaxed">...</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-slate-400 font-semibold mb-1 block">Actualizar Estado *</label>
+            <select id="modal-status-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs font-medium focus:ring-1 focus:ring-blue-500">
+              <option value="PENDING">🔴 Pendiente</option>
+              <option value="IN_PROGRESS">🟡 En Diagnóstico / Reparación</option>
+              <option value="RESOLVED">🟢 Resuelto y Verificado</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-slate-400 font-semibold mb-1 block">Técnico Asignado</label>
+            <input type="text" id="modal-tech-name" placeholder="Ej: Ing. Soporte 1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-slate-400 font-semibold mb-1 block">Nota de Diagnóstico o Solución</label>
+          <textarea id="modal-tech-notes" rows="3" placeholder="Ej: Se reemplazó el cable de poder y se limpiaron los contactos. Equipo operativo 100%." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 text-xs"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-700">
+        <button onclick="closeTechModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 text-xs font-medium transition">Cancelar</button>
+        <button onclick="saveTechModalChanges()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-lg shadow-blue-600/30">Guardar Cambios</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: CONFIRMACIÓN EXITOSA DE REPORTE -->
+  <!-- ========================================== -->
+  <div id="modal-success-report" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-extrabold text-xl text-white">¡Reporte Registrado con Éxito!</h3>
+        <p class="text-xs text-slate-400 mt-1">El personal de mantenimiento del Bloque K ya recibió la notificación técnica.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-900 border border-slate-700/80 space-y-1">
+        <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Tu Código de Ticket:</span>
+        <div id="modal-success-ticket-id" class="text-2xl font-black text-blue-400 font-mono tracking-wider">BLK-2026-XXXX</div>
+        <p class="text-[11px] text-slate-500 pt-1">Guarda este código para consultar el avance del mantenimiento.</p>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="copySuccessTicket()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <span id="copy-btn-text">Copiar Código</span>
+        </button>
+        <button onclick="closeSuccessModal()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 py-6 text-xs text-slate-500 text-center">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <strong>Sistema de Reportes Bloque K</strong> &bull; Sala Libre ITM Sede Fraternidad &bull; Proyecto ODS 9
+      </div>
+      <div class="text-slate-400">
+        Diseñado para registro, trazabilidad y resolución de incidencias técnicas.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

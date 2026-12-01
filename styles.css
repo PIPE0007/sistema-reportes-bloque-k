@@ -1,0 +1,131 @@
+/* Estilos Adicionales Personalizados para Sistema de Reportes Bloque K */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Transición entre vistas */
+.view-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.view-content.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Botones de navegación */
+.nav-btn.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+/* Tarjetas de equipos en la cuadrícula de la Sala Libre */
+.equip-card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.equip-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Indicadores de estado de equipos */
+.status-operational {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+.status-operational:hover {
+  border-color: rgba(16, 185, 129, 0.8);
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.status-in-repair {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+}
+.status-in-repair:hover {
+  border-color: rgba(245, 158, 11, 0.8);
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.status-damaged {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.1);
+}
+.status-damaged:hover {
+  border-color: rgba(244, 63, 94, 0.8);
+  background: rgba(244, 63, 94, 0.2);
+}
+
+/* Tarjetas del tablero Kanban */
+.ticket-card {
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Estilos de Impresión Formal para Informe del Coordinador */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  header, footer, #view-student, #view-tech, #modal-tech-action, #modal-success-report, button {
+    display: none !important;
+  }
+  #view-coord {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rounded-2xl {
+    border-radius: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  table th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  table td {
+    color: #1e293b !important;
+  }
+}
